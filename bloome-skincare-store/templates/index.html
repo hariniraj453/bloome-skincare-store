@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BLOOMÉ — skincare and makeup inspired by the softness of cherry blossoms.">
+  <title>BLOOMÉ | Beauty in Bloom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="announcement">A LITTLE BLOSSOM FOR YOUR EVERYDAY GLOW ✿ FREE SHIPPING OVER ₹999</div>
+  <header class="site-header">
+    <a class="logo" href="#">BLOOM<span>É</span><small>BEAUTY IN BLOOM</small></a>
+    <nav>
+      <a href="#home">Home</a><a href="#shop">Shop all</a><a href="#story">Our story</a>
+    </nav>
+    <button class="cart-trigger" id="openCart" aria-label="Open shopping bag">♡ <span>Bag</span> <b id="cartCount">0</b></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">A SOFTER KIND OF BEAUTY</p>
+        <h1>Let your beauty<br> <em>blossom.</em></h1>
+        <p class="hero-description">Thoughtful skincare and feel-good makeup for your everyday rituals. A little care, a little colour, a lot of glow.</p>
+        <a class="primary-button" href="#shop">Discover the collection <span>↗</span></a>
+        <div class="hero-note">✿ Made for your daily self-care moments</div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-circle"></div>
+        <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=1000" alt="Minimal skincare products">
+        <span class="flower flower-one">✿</span><span class="flower flower-two">✿</span>
+        <div class="round-stamp">GLOW<br>AT YOUR<br>OWN PACE</div>
+      </div>
+    </section>
+
+    <section class="category-strip">
+      <div><span>01</span><p>SKINCARE</p><small>Care that feels like a hug</small></div>
+      <div><span>02</span><p>MAKEUP</p><small>Your colour, your rules</small></div>
+      <div><span>03</span><p>SELF-CARE</p><small>Little rituals, big joy</small></div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE BLOOMÉ EDIT</p><h2>Find your <em>favourite.</em></h2></div>
+        <p>Beauty essentials picked to make<br>your everyday feel special.</p>
+      </div>
+      <div class="shop-controls">
+        <div class="filters" role="group" aria-label="Filter products">
+          <button class="filter active" data-filter="All">All products</button>
+          <button class="filter" data-filter="Skincare">Skincare</button>
+          <button class="filter" data-filter="Makeup">Makeup</button>
+        </div>
+        <label class="search-box">⌕ <input id="searchInput" type="search" placeholder="Find your glow..."></label>
+      </div>
+      <div class="product-grid" id="productGrid"><p class="loading">Gathering your blossoms...</p></div>
+    </section>
+
+    <section class="story-section" id="story">
+      <div class="story-flower">✿</div>
+      <div><p class="eyebrow">A NOTE FROM BLOOMÉ</p><h2>Beauty should feel<br><em>like you.</em></h2></div>
+      <p>We believe the best beauty routine is the one that makes you feel good. Explore a thoughtful edit of skincare and makeup, and make a little room for yourself every day.</p>
+    </section>
+    <section class="newsletter">
+      <p class="eyebrow">LET'S STAY IN BLOOM</p><h2>A little love in your inbox.</h2>
+      <p>New launches, beauty notes and happy little surprises.</p>
+      <form id="newsletterForm"><input type="email" placeholder="Your email address" required><button class="primary-button">Join us ↗</button></form>
+      <small id="newsletterMessage">No spam, just petals.</small>
+    </section>
+  </main>
+
+  <footer><a class="logo" href="#">BLOOM<span>É</span><small>BEAUTY IN BLOOM</small></a><p>Soft days. Fresh starts. Everyday glow. ✿</p><small>© 2026 BLOOMÉ. Demo shopping experience.</small></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
+    <div class="cart-heading"><div><p class="eyebrow">YOUR LITTLE FINDS</p><h2>Shopping bag</h2></div><button id="closeCart" class="close-button" aria-label="Close cart">×</button></div>
+    <div id="cartItems" class="cart-items"><p class="empty-cart">Your bag is waiting for a little blossom ♡</p></div>
+    <div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><strong id="cartTotal">₹0</strong></div><p>Shipping and taxes calculated at checkout.</p><button class="primary-button checkout-button" id="checkoutButton">Continue to checkout ↗</button><small class="demo-note">Demo checkout — no payment will be collected.</small></div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
